@@ -4,19 +4,42 @@
 
 //you can use paddleInput.h instead of input.h
 //you still get A,B,C, and Start buttons in addition to the paddle positions
-
+bool using_paddle = true;
+char player_x = 0;
+unsigned char c = 0b11111111;
 void followPaddle()
     {
-        //convert button bits to paddle rotation
-        unsigned char paddle_pos = get_paddle_rotation(player1_buttons); //returns 0 for paddle left and 255 for paddle right
+        unsigned char paddle_raw_pos;
 
-        //convert to screen coordinates
-        unsigned char paddle_x = paddle_pos >> 1; 
+        //press A to toggle dpad or paddle
+        if (player1_buttons & INPUT_MASK_A && ~player1_old_buttons & INPUT_MASK_A){
+            using_paddle = !using_paddle;//toggle paddle or dpad
+            player_x = 64;//centers player
+        }
+
+        if (using_paddle) {
+            //derives paddle rotation which is packed into the buttons byte
+            //note: this mode allows A,B,C, and Start buttons to pass through
+
+            paddle_raw_pos = get_paddle_rotation(player1_buttons);
+            player_x = paddle_raw_pos >> 1;
+            c = 0b11111111;
+        } else {
+            // Standard D-pad movement
+            // Note: this mode will behave strangely if you have a paddle hooked up or are using paddle emulation
+
+            if (player1_buttons & INPUT_MASK_LEFT) player_x--;
+            if (player1_buttons & INPUT_MASK_RIGHT) player_x++;
+            c = 0b01111111;
+        }
+
+        //correct position to keep box on screen
+        player_x = (player_x < 1) ? 1 : (player_x > 117) ? 117 : player_x;
 
         //draw box to indicate paddle rotation
-        queue_draw_box(paddle_x, 64, 10,10,0b11111111);
+        queue_draw_box(player_x, 64, 10,10,c);
 
-        update_paddle_inputs(); //refresh button inputs (expanded list for paddle bits)
+        update_paddle_inputs(); //refresh button inputs (expanded list for paddle functions)
     }
 void main () {
     while (1) {                                     //  Run forever
