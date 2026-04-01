@@ -1,4 +1,4 @@
-# My GameTank Game
+# Paddle Test "Game"
 
 Build it with the "make" command
 
@@ -7,6 +7,9 @@ Import art/music by adding it to a folder inside the "assets" directory, and the
 If you have pulled and built the GameTankEmulator repo in an adjacent folder, run "make emulate" to test the game.
 
 src/main.c contains the code that will run after the console powers on
+
+* (NEW!) - for the included paddle test code to work you'll need to use a version of the GameTankEmulator that has paddle emulation included
+* you can find it here at: https://github.com/dshimmyo/GameTankEmulator_paddleFeature
 
 ## Build requirements:
 
@@ -26,3 +29,4 @@ EXPERIMENTAL: You can hopefully install cc65 and Zopfli into the SDK directory w
 ## Testing requirements:
 
 * GameTank Emulator https://github.com/clydeshaffer/GameTankEmulator
+* GameTank Emulator with experimental paddle emulation https://github.com/dshimmyo/GameTankEmulator_paddleFeature
