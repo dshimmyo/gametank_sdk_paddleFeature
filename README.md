@@ -6,7 +6,9 @@ This library provides 8-bit analog paddle input for the GameTank via the paddleI
 - Use the paddleInput.h header in place of input.h, and use update_paddle_inputs() in place of update_inputs().
 - get_paddle_rotation() will return a value between 0 and 255
 
-The project includes a paddle demo so you can build it immediately and test it on the GameTank hardware or the GameTankEmulator that has paddleInput emulation. A version of this can be found at: https://github.com/dshimmyo/GameTankEmulator_paddleFeature
+The project includes a paddle demo so you can build it immediately and test it on the GameTank hardware or the GameTankEmulator that has paddleInput emulation. 
+
+GameTankEmulator with paddle input can be found at: https://github.com/dshimmyo/GameTankEmulator_paddleFeature
 
 ---
 Build it with the "make" command
@@ -38,4 +40,3 @@ EXPERIMENTAL: You can hopefully install cc65 and Zopfli into the SDK directory w
 ## Testing requirements:
 
 * GameTank Emulator https://github.com/clydeshaffer/GameTankEmulator
-* GameTank Emulator with experimental paddle emulation https://github.com/dshimmyo/GameTankEmulator_paddleFeature
