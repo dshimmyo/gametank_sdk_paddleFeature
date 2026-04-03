@@ -1,4 +1,6 @@
-# Paddle Feature
+# Paddle Feature with Demo Project
+
+## Paddle feature:
 
 This library provides 8-bit analog paddle input for the GameTank via the paddleInput.h header.
 
@@ -11,6 +13,9 @@ The project includes a paddle demo so you can build it immediately and test it o
 GameTankEmulator with paddle input can be found at: https://github.com/dshimmyo/GameTankEmulator_paddleFeature
 
 ---
+
+## Paddle Demo Project
+
 Build it with the "make" command
 
 Import art/music by adding it to a folder inside the "assets" directory, and then run "make import" to update generated project files.
@@ -19,10 +24,7 @@ If you have pulled and built the GameTankEmulator repo in an adjacent folder, ru
 
 src/main.c contains the code that will run after the console powers on
 
-* (NEW!) - for the included paddle test code to work you'll need to use a version of the GameTankEmulator that has paddle emulation included
-* you can find it here at: https://github.com/dshimmyo/GameTankEmulator_paddleFeature
-
-## Build requirements:
+### Build requirements:
 
 EXPERIMENTAL: You can hopefully install cc65 and Zopfli into the SDK directory with 'make prereqs'. Use your package manager if you need to install nodeJS
 
@@ -40,3 +42,5 @@ EXPERIMENTAL: You can hopefully install cc65 and Zopfli into the SDK directory w
 ## Testing requirements:
 
 * GameTank Emulator https://github.com/clydeshaffer/GameTankEmulator
+* GameTankEmulator with paddle input https://github.com/dshimmyo/GameTankEmulator_paddleFeature
+
