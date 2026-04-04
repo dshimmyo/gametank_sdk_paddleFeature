@@ -21,7 +21,7 @@ void followPaddle()
             //derives paddle rotation which is packed into the buttons byte
             //note: this mode allows A,B,C, and Start buttons to pass through
 
-            paddle_raw_pos = get_paddle_rotation(player1_buttons);
+            paddle_raw_pos = get_paddle_rotation(0);
             player_x = paddle_raw_pos >> 1;
             c = 0b11111111;
         } else {
