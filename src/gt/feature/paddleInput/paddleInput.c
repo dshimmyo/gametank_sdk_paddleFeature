@@ -26,9 +26,13 @@ void update_paddle_inputs(){
 }
 #pragma optimize (pop)
 
-unsigned char get_paddle_rotation(int _player_buttons) {
+unsigned char get_paddle_rotation(char port) {
     unsigned char result = 0;
-    
+    int _player_buttons;
+
+    if (port==1) _player_buttons = player2_buttons;
+    else _player_buttons = player1_buttons;//fallback to player 1 at port 0
+
     if (_player_buttons & INPUT_MASK_PADDLE_UP) result |= (1 << 0);
     if (_player_buttons & INPUT_MASK_PADDLE_DOWN) result |= (1 << 1);
     if (_player_buttons & INPUT_MASK_PADDLE_LEFT) result |= (1 << 2);
