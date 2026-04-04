@@ -24,6 +24,66 @@ void update_paddle_inputs(){
     player2_buttons &= INPUT_MASK_PADDLE_ALL_KEYS;
     player2_new_buttons = player2_buttons & ~player2_old_buttons;
 }
+void update_dualAxis_inputs(){
+    char inputsA, inputsB, inputsA_alt, inputsB_alt;
+    char axisSelect_0, axisSelect_1;
+    int first_buttons, second_buttons;
+    char i;
+    inputsA = *gamepad_2;//reset port 1
+    inputsA = *gamepad_1;//first read select low
+    inputsB = *gamepad_1;//second read select high
+    inputsA_alt = *gamepad_1;//third read select low
+    inputsB_alt = *gamepad_1;//fourth read select high
+
+
+    player1_old_buttons = player1_buttons; //backup previous value
+    
+    //over-engineered to not make assumptions on C button status
+
+    first_buttons = ~((((int) inputsB) << 8) | inputsA);//capture first grouping
+    second_buttons = ~((((int) inputsB_alt) << 8) | inputsA_alt);//capture second grouping
+
+    axisSelect_0 = first_buttons & INPUT_MASK_PADDLE_C;
+    axisSelect_1 = second_buttons & INPUT_MASK_PADDLE_C;
+
+    if (axisSelect_0){
+        player1_buttons = second_buttons;
+        player1_alt_buttons = first_buttons;
+    } else {//fallback on first grouping
+        player1_buttons = first_buttons;
+        if (axisSelect_1) player1_alt_buttons = second_buttons;//leaves untouched if select not 1
+    }
+
+    player1_buttons &= INPUT_MASK_PADDLE_ALL_KEYS;
+    player1_new_buttons = player1_buttons & ~player1_old_buttons;
+    
+    //player 2
+
+    inputsA = *gamepad_2;
+    inputsB = *gamepad_2;
+    inputsA_alt = *gamepad_2;//third read select low
+    inputsB_alt = *gamepad_2;//fourth read select high
+
+    player2_old_buttons = player2_buttons;
+
+    first_buttons = ~((((int) inputsB) << 8) | inputsA);//capture first grouping
+    second_buttons = ~((((int) inputsB_alt) << 8) | inputsA_alt);//capture second grouping
+
+    axisSelect_0 = first_buttons & INPUT_MASK_PADDLE_C;
+    axisSelect_1 = second_buttons & INPUT_MASK_PADDLE_C;
+
+    if (axisSelect_0){
+        player2_buttons = second_buttons;
+        player2_alt_buttons = first_buttons;
+    } else {//fallback on first grouping
+        player2_buttons = first_buttons;
+        if (axisSelect_1) player2_alt_buttons = second_buttons;//leaves untouched if select not 1
+    }
+
+    player2_buttons &= INPUT_MASK_PADDLE_ALL_KEYS;
+    player2_new_buttons = player2_buttons & ~player2_old_buttons;
+
+}
 #pragma optimize (pop)
 
 unsigned char get_paddle_rotation(char port) {
