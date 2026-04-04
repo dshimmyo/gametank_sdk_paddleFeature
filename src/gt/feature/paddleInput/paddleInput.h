@@ -31,6 +31,7 @@
 int player1_alt_buttons, player2_alt_buttons; //dual axis support
 
 void update_paddle_inputs();
+void update_dualAxis_inputs();
 unsigned char get_paddle_rotation(char);
 
 #endif //ifdef ENABLE_MODULE_PADDLEINPUT
