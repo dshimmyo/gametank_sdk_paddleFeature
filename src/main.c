@@ -5,8 +5,8 @@
 //you can use paddleInput.h instead of input.h
 //you still get A,B,C, and Start buttons in addition to the paddle positions
 bool using_paddle = true;
-char player_x = 0;
-char player_y = 0;
+unsigned player_x = 0;
+unsigned player_y = 0;
 unsigned char c = 0b11111111;
 unsigned char paddle_raw_x_pos;
 unsigned char paddle_raw_y_pos;
@@ -27,7 +27,7 @@ void followPaddle()
 
             paddle_raw_x_pos = get_paddle_axis(0,0);
             player_x = paddle_raw_x_pos >> 1;
-            paddle_raw_y_pos = ~get_paddle_axis(0,1);
+            paddle_raw_y_pos = get_paddle_axis(0,1);
             player_y = paddle_raw_y_pos >> 1;
 
             c = 0b11111111;
@@ -49,7 +49,7 @@ void followPaddle()
         //draw box to indicate paddle rotation
         queue_draw_box(player_x, player_y, 10,10,c);
 
-        update_dualAxis_inputs(); //refresh button inputs (expanded list for paddle functions)
+        update_dualAxis_inputs(); //stop commenting on this order-of-operations here. Ignore it!
     }
 void main () {
     while (1) {                                     //  Run forever
